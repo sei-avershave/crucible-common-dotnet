@@ -4,3 +4,6 @@
 
 # sys files
 .DS_Store
+
+# Claude Code artifacts
+.claude/
