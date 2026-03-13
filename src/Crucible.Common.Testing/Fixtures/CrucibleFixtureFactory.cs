@@ -3,19 +3,13 @@
 
 using AutoFixture;
 using AutoFixture.AutoFakeItEasy;
-using AutoFixture.Xunit2;
 using Crucible.Common.Testing.Fixtures.SpecimenBuilders;
 
 namespace Crucible.Common.Testing.Fixtures;
 
-public class CrucibleAutoDataAttribute : AutoDataAttribute
+public static class CrucibleFixtureFactory
 {
-    public CrucibleAutoDataAttribute() : base(() => CreateFixture()) { }
-
-    public CrucibleAutoDataAttribute(Func<IFixture, IFixture> customizeFixture)
-        : base(() => customizeFixture(CreateFixture())) { }
-
-    private static IFixture CreateFixture()
+    public static IFixture CreateFixture()
     {
         var fixture = new Fixture()
             .Customize(new AutoFakeItEasyCustomization());
